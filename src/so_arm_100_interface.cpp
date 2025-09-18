@@ -41,7 +41,7 @@ CallbackReturn SOARM100Interface::on_init(const hardware_interface::HardwareInfo
         (hardware_info.hardware_parameters.at("use_serial") == "true") : false;
     
     serial_port_ = hardware_info.hardware_parameters.count("serial_port") ?
-        hardware_info.hardware_parameters.at("serial_port") : "/dev/ttyUSB0";
+        hardware_info.hardware_parameters.at("serial_port") : "/dev/ttyACM0";
     
     serial_baudrate_ = hardware_info.hardware_parameters.count("serial_baudrate") ?
         std::stoi(hardware_info.hardware_parameters.at("serial_baudrate")) : 1000000;
@@ -77,7 +77,6 @@ std::vector<hardware_interface::CommandInterface> SOARM100Interface::export_comm
 CallbackReturn SOARM100Interface::on_activate(const rclcpp_lifecycle::State & /*previous_state*/)
 {
     RCLCPP_INFO(rclcpp::get_logger("SOARM100Interface"), "Activating so_arm_100 hardware interface...");
-
     if (use_serial_) {
         if(!st3215_.begin(serial_baudrate_, serial_port_.c_str())) {
             RCLCPP_ERROR(rclcpp::get_logger("SOARM100Interface"), "Failed to initialize motors");
